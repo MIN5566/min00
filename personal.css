@@ -1,0 +1,150 @@
+/* ============ 基本 Reset ============ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ============ body 背景 ============ */
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #000;
+  min-height: 100vh;
+  width: 100%;
+
+  /* 修正後的背景設定 */
+  background-image: url("../images/background.jpg"); 
+  background-repeat: no-repeat;
+  background-size: cover; /* 如果要鋪滿全螢幕，用 cover 即可 */
+  background-position: center;
+  background-attachment: fixed;
+  background-color: #fdf5e6; 
+}
+
+/* ============ 全域元件 ============ */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* ============ Header ============ */
+.site-header {
+  background-color: #ecbd35;
+  height: 80px;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+.header-inner {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-text {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+}
+
+.main-nav a {
+  font-weight: 600;
+}
+
+/* ============ 主內容區域 ============ */
+main.work-page {
+  padding-top: 120px; 
+  padding-bottom: 80px;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 15px;
+}
+
+/* 響應式佈局 */
+@media (max-width: 980px) {
+  .work-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .work-grid { grid-template-columns: 1fr; }
+}
+
+/* ============ 滾動動畫定義 ============ */
+@keyframes fade-in-out {
+  0% {
+    opacity: 0;
+    transform: translateY(50px) scale(0.9);
+  }
+  30%, 70% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.9);
+  }
+}
+
+/* ============ 卡片設定 ============ */
+.card {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 30px; 
+  background: rgba(255, 255, 255, 0);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* 動畫綁定 */
+  animation: fade-in-out linear;
+  animation-timeline: view(); 
+  animation-range: entry 0% exit 100%;
+}
+
+.card img, 
+.card video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+/* 統一 Hover 效果 */
+.card:hover img, 
+.card:hover video {
+  transform: scale(1.1); /* 這裡可以自行決定要 1.05 還是 1.1 */
+}
+
+/* ============ Footer ============ */
+.site-footer {
+  background-color: #ecbd35;
+  padding: 18px 0;
+  /* 確保 footer 不會蓋住內容 */
+  position: relative;
+  z-index: 10;
+}
+
+.site-footer p {
+  text-align: center;
+  color: #ffffff;
+  font-size: 14px;
+}

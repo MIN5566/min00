@@ -1,0 +1,431 @@
+/* ==============================
+   Global Reset & Base
+================================ */
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html{
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #000;
+  line-height: 1.6;
+
+  /* 1. 確保高度 */
+  min-height: 100vh;
+  width: 100%;
+
+  /* 2. 背景設定 - 增加一個底色便於除錯 */
+  background-color: #ccc; /* 如果圖斷了，至少會看到灰色 */
+  background-image: url("../images/background.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* 讓背景固定，增加質感 */
+}
+
+/* Container */
+.container{
+  width: min(1200px, 100% - 50px);
+  margin: 0 auto;
+}
+
+/* Anchor offset for fixed header */
+section[id]{
+  scroll-margin-top: 80px;
+}
+
+/* Main offset for fixed header */
+main{
+  padding-top: 80px;
+}
+
+/* Section spacing */
+.section{
+  padding: 10px 0;
+}
+
+/* 讓三個大區塊能看到 body 背景（半透明） 
+.home,
+.about,
+.works{
+  background-color: rgba(248,245,238,50);
+}*/
+
+
+/* ==============================
+   Header
+================================ */
+.site-header{
+  background-color: #ecbd35;
+  height: 80px;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.header-inner{
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+}
+
+/* Logo */
+.logo{
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #000000;
+  transform: translateX(-200px); /* 負值代表向左移動 30px */
+}
+
+.logo img{
+  height: 48px;
+  width: auto;
+  margin-right: 10px;
+}
+
+.logo-text{
+  font-size: 30px;
+  font-weight: 600;
+}
+
+/* Nav */
+.main-nav ul{
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 3vw;
+  transform: translateX(200px); /* 負值代表向左移動 30px */
+  
+}
+
+.main-nav a{
+  text-decoration: none;
+  color: #000;
+  font-size: 20px;
+  letter-spacing: 0.05em;
+  
+}
+
+.main-nav a:hover{
+  text-decoration: underline;
+}
+
+
+/* ==============================
+   Home
+================================ */
+.home {
+  min-height: calc(100vh - 80px);
+  
+  /* 注意：每行最後是逗號，只有最後一行是分號 */
+  background-image: 
+    url("../images/002.png"), 
+    url("../images/logo/big logo.png"), 
+    url("../images/003.png"), 
+    url("../images/001.png");
+
+  /* 4張圖對應的 4組大小 */
+  background-size: 1900px, 1200px, 1900px, 100%; 
+
+  /* 4張圖對應的 4組位置 */
+  background-position: 
+    center;
+
+  background-repeat: no-repeat;
+}
+
+
+/* ==============================
+   About
+================================ */
+.about{
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+}
+
+.about-inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;
+}
+
+/* Left image */
+.about-image{
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.about-image img{
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Right text */
+.about-text{
+  flex: 1.3;
+  max-width: 700px;
+}
+
+.about-text h2{
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.about-text h2 span{
+  color: #000;
+}
+
+.about-text h3{
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 20px;
+  color: #000;
+}
+
+.about-text p{
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 500px;
+  margin-bottom: 30px;
+}
+
+/* Contact + Social row */
+.about-actions-row{
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+/* Button 
+.about-actions-row .btn{
+  display: inline-block;
+  padding: 10px 26px;
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 30px;
+  transition: 0.3s;
+  font-size: 15px;
+}
+
+.about-actions-row .btn:hover{
+  background-color: #ecbd35;
+  color: #000;
+}*/
+
+/* Social icons */
+.about-social{
+  display: flex;
+  gap: 16px;
+}
+
+.about-social a{
+  width: 40px;
+  height: 40px;
+  border: 1px solid #f8f8f8;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.about-social a:hover{
+  background-color: #ecbd35;
+  color: #000;
+}
+
+
+
+
+/* Grid */
+.works {
+  width: 100%;
+  min-height: calc(100vh - 80px);
+  padding: 80px 5vw;
+  position: relative; /* 確保內容在裝飾圖上方 */
+
+  
+  
+  
+}
+.works-inner{
+  width: min(1500px, 90%);
+  margin: 0 auto;
+}
+
+
+
+.works h2{
+  text-align: center;
+  font-size: 40px;
+  margin: -30px 0 40px 0;
+}
+
+
+
+/* Grid */
+
+.works-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+}
+
+
+
+.work-item {
+  background-color: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  display: block;
+  text-decoration: none;
+  color: #060606;
+  text-align: center;
+  transition: 0.3s;
+  position: relative; /* 讓 work-icon-top 可以相對定位 */
+  padding-top: 50px; /* 增加頂部空間給 ICON */
+}
+
+
+
+.work-item:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+
+
+.work-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 讓作品圖填滿黃色方框 */
+  display: block;
+}
+
+/* 新增的 PNG 圖示樣式 */
+.work-icon-top {
+  position: absolute; /* 絕對定位 */
+  top: -20px;         /* 調整離頂部的距離 (負值可以讓它跑到外面一點) */
+  left: 50%;          /* 水平置中 */
+  transform: translateX(-50%); /* 精確置中 */
+  width: 50px;        /* 調整 PNG 的大小 */
+  height: auto;
+  z-index: 10;        /* 確保它在卡片之上 */
+}
+
+/* Thumbnails (path fixed) 
+.thumb1{ background-image: url("../images/work1.jpg"); }
+.thumb2{ background-image: url("../images/work2.jpg"); }
+.thumb3{ background-image: url("../images/work3.jpg"); }
+.thumb4{ background-image: url("../images/work4.jpg"); }*/
+
+
+/* ==============================
+   Footer
+================================ */
+.site-footer{
+  background-color: #ecbd35;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 14px;
+}
+
+
+/* ==============================
+   RWD (Mobile)
+================================ */
+@media (max-width: 768px){
+
+  .site-header{
+    height: 70px;
+  }
+
+  main{
+    padding-top: 70px;
+  }
+
+  section[id]{
+    scroll-margin-top: 80px;
+  }
+
+  .header-inner{
+    padding: 0 16px;
+    gap: 16px;
+  }
+
+  .logo-text{
+    font-size: 16px;
+  }
+
+  .main-nav ul{
+    gap: 16px;
+  }
+
+  .main-nav a{
+    font-size: 14px;
+  }
+
+  .section{
+    padding: 40px 0;
+  }
+
+  .home{
+    min-height: calc(100vh - 70px);
+    background-size: 90%;
+    background-position: center 60%;
+  }
+
+  .about{
+    min-height: auto;
+    display: block;
+  }
+
+  .about-inner{
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .about-text{
+    max-width: 100%;
+  }
+
+  .about-text p{
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .about-actions-row{
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .works{
+    padding: 60px 5vw;
+  }
+}

@@ -1,0 +1,224 @@
+/* Reset */
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+/* ============== Header 導覽列 ============== */
+
+
+
+.site-header{
+  background-color: #ecbd35;
+  height: 80px;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: none;                 /* ✅ 扁平化：不要深色陰影 */
+}
+
+.header-inner{
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 80px;                  /* ✅ 像你圖那樣左右更開 */
+}
+
+/* Logo */
+.logo{
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #000;
+}
+
+.logo img{
+  height: 48px;
+  width: auto;
+  margin-right: 10px;
+}
+
+.logo-text{
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* 如果 header 裡還有 nav（你有的話可以保留） */
+.main-nav ul{
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+.main-nav a{
+  text-decoration: none;
+  color: #000;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+}
+.main-nav a:hover{ text-decoration: underline; }
+
+/* ============== Page base ============== */
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #000;
+  line-height: 1.6;
+
+  /* 1. 確保高度 */
+  min-height: 100vh;
+  width: 100%;
+
+  /* 2. 背景設定 - 增加一個底色便於除錯 */
+  background-color: #ccc; /* 如果圖斷了，至少會看到灰色 */
+  background-image: url("../images/background.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* 讓背景固定，增加質感 */
+}
+
+/* ✅ 因為 header 是 fixed，要幫內容往下騰出 80px */
+.slider-page{
+  min-height: calc(100vh - 80px);
+  padding-top: 80px;                /* ✅ 避免被 header 蓋住 */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding-left: 24px;
+  padding-right: 24px;
+  padding-bottom: 24px;
+}
+
+/* topbar / back */
+.topbar{
+  padding:16px 20px;
+  padding-top: calc(16px + 80px);   /* ✅ topbar 也不要被 header 蓋到 */
+}
+
+.back{
+  color:#d29d00;
+  text-decoration:none;
+  opacity:.9;
+}
+.back:hover{ opacity:1; }
+
+/* ============== Slider ============== */
+.slider{
+  width: min(1000px, 100%);
+  display:flex;
+  align-items:center;
+  gap: 18px;
+}
+
+/* 按鈕（改成跟你金色系一致） */
+.nav{
+  padding:10px 14px;
+  border-radius:6px;
+  border: 1px solid #ffffff;
+  background: transparent;
+  color:#ffffff;
+  cursor:pointer;
+  transition: 0.2s;
+}
+.nav:hover{
+  background: #ecbd35;
+  color:#000;
+}
+
+/* 外框 */
+.track-wrap{
+  flex:1;
+  overflow:hidden;
+  padding: 22px 0;
+  border-radius: 14px;
+  /*background: rgba(0,0,0,.06);       ✅ 淡底用深色透明更順 */
+}
+
+/* 軌道 */
+.track{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap: 18px;
+  transform: translateX(0);
+  transition: transform .35s ease;
+  padding: 0 24px;
+}
+
+/* 卡片（左右小、中間大） */
+.card{
+  width: 420px;
+  height: 420px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  overflow:hidden;
+  background: rgba(0,0,0,.06);
+  transform: scale(.85);
+  opacity: .6;
+  transition: transform .35s ease, opacity .35s ease, box-shadow .35s ease;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.card img{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+}
+
+/* 中間選中的卡片 */
+.card.is-active{
+  transform: translateX(0) scale(1);
+  opacity: 1;
+  box-shadow: 0 18px 50px rgba(0,0,0,.25);
+}
+
+.arrow-btn{
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  border: 2px solid #ffffff;
+  background: transparent;
+  cursor: pointer;
+
+  display: grid;
+  place-items: center;
+
+  color: #ffffff;
+}
+
+.arrow-btn svg{
+  width: 26px;
+  height: 26px;
+}
+
+.arrow-btn:hover{
+  background: rgba(242,169,0,.12);
+}
+
+.arrow-btn:disabled{
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+
+
+
+
+
+/* Footer*/
+.site-footer{
+  background-color: #ecbd35;
+  padding: 40px 0;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* 手機版 */
+@media (max-width: 680px){
+  .header-inner{ padding: 0 20px; }
+  .slider{ gap: 10px; }
+  .card{ flex-basis: 180px; height: 260px; }
+}
